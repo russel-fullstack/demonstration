@@ -30,21 +30,35 @@ header nav ul{
     font-weight: bold;
 }
 header nav ul li{
-    border: 0px solid black;
+    position: relative;
 }
 header nav ul li:hover{
-    border: 1px solid black;
-    border-left: none;
-    border-right: none;
-    padding-top: 3px;
-    padding-bottom: 3px;
-    padding-right: 7px;
-    padding-left: 7px;
-    border-color: orangered;
     color: orangered;
     cursor: pointer;
-    transition: 100ms;
-    
+}
+header nav ul li::before{
+    content: "";
+    position: absolute;
+    background-color: orangered;
+    height: 3px;
+    width: 0%;
+    transition: all 0.5s ease;
+}
+header nav ul li::after {
+    content: "";
+    position: absolute;
+    background-color: orangered;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0%;
+    transition: all 0.5s ease;
+}
+header nav ul li:hover::before{
+    width: 100%;
+}
+header nav ul li:hover::after{
+    width: 100%;   
 }
 .user{
     background-color: orangered;
@@ -154,9 +168,46 @@ section{
     margin-top: 40px;
 }
 .emplacement_1 .emplacement_item{
-    border: 4px solid orangered;
     padding: 50px;
     position: relative;
+}
+.emplacement_1 .emplacement_item:hover{
+    transform: scale(1.05);
+}
+.emplacement_1 .emplacement_item::before{
+    content: "";
+    position: absolute;
+    height: 50%;
+    width: 50%;
+    border: 4px solid orangered;
+    left: 2px;
+    top: 7px;
+    border-bottom: none;
+    border-right: none;
+    transition: all 0.5s ease;
+
+}
+.emplacement_1 .emplacement_item::after{
+    content: "";
+    position: absolute;
+    height: 50%;
+    width: 50%;
+    right: 2px;
+    bottom: 7px;
+    border: 4px solid orangered;
+    border-top: none;
+    border-left: none;
+    transition: all 0.5s ease;
+}
+.emplacement_1 .emplacement_item:hover::before{
+    width: 100%;
+    height: 90%;
+
+}
+.emplacement_1 .emplacement_item:hover::after{
+    width: 100%;
+    height: 90%;
+
 }
 .emplacement_1 .emplacement_item h3{
     font-size: 20px;
@@ -178,6 +229,7 @@ section{
     gap: 50px;
     flex-wrap: wrap;
     padding-top: 20px;
+    padding-bottom: 20px;
     justify-content: space-around;
     margin: 0px 60px 70px 75px;
 }
@@ -185,6 +237,10 @@ section{
     border: 1px solid rgb(190, 188, 188);
     border-radius: 10px;
     box-shadow: 0px 0px 10px 0px rgb(177, 176, 176);
+}
+.gallery_item:hover{
+    transform: scale(1.02);
+    transition: 500ms;
 }
 .gallery .gallery_item .image img{
     border-radius: 12px;
@@ -267,6 +323,12 @@ section{
     border: none;
     border-radius: 12px;
 }
+.content_about .more:hover{
+    background-color: beige;
+    color: orangered;
+    border: 1px solid orangered;
+    cursor: pointer;
+}
 .avis_content{
     text-align: center;
     margin-top: 30px;
@@ -321,7 +383,7 @@ section{
 }
 .login button{
     position: absolute;
-    top: 251.5rem;
+    top: 251rem;
     left: 60vw;
     padding: 10px;
     font-size: 25px; 
